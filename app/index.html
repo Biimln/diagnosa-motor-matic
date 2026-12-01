@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diagnosa Motor Matic</title>
+  <style>
+:root {
+  --paper: #f3efe6;
+  --card: #fbf9f4;
+  --ink: #1f1d19;
+  --muted: #6b665b;
+  --line: #d9d3c5;
+  --accent: #0f5c57;
+  --danger: #b42318;
+  --warn: #9a5b00;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.5 var(--sans);
+}
+
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+/* Header */
+.top { border-bottom: 2px solid var(--ink); padding: 36px 0 24px; }
+.tag { margin: 0 0 8px; font: 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+h1 { margin: 0 0 8px; font-size: clamp(28px, 5vw, 40px); line-height: 1.1; letter-spacing: -.02em; }
+.lead { margin: 0; max-width: 56ch; color: var(--muted); }
+
+/* Layout: form kiri, hasil kanan */
+.layout { display: grid; grid-template-columns: 1fr 380px; gap: 32px; padding-top: 28px; padding-bottom: 40px; align-items: start; }
+.result { position: sticky; top: 16px; }
+
+/* Daftar gejala */
+.group { margin-bottom: 24px; }
+.group h2 { margin: 0 0 6px; font: 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+.symptom { display: grid; gap: 8px; padding: 12px 0; border-top: 1px solid var(--line); }
+.symptom p { margin: 0; }
+.symptom .id { font: 12px var(--mono); color: var(--muted); margin-right: 8px; }
+
+.levels { display: flex; flex-wrap: wrap; gap: 6px; }
+.levels label { cursor: pointer; }
+.levels input { position: absolute; opacity: 0; pointer-events: none; }
+.levels span {
+  display: inline-block; padding: 4px 12px; border: 1px solid var(--line);
+  border-radius: 4px; background: var(--card); font-size: 14px; user-select: none;
+}
+.levels label:hover span { border-color: var(--ink); }
+.levels input:checked + span { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.levels input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Tombol */
+.actions { display: flex; gap: 10px; padding-top: 8px; border-top: 2px solid var(--ink); }
+.btn { font: inherit; padding: 10px 20px; border: 2px solid var(--ink); background: transparent; color: var(--ink); border-radius: 4px; cursor: pointer; }
+.btn:hover { background: var(--ink); color: var(--paper); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+.btn.primary:hover { background: #0a403c; border-color: #0a403c; }
+.actions { margin-top: 8px; padding-top: 20px; }
+
+/* Hasil */
+.placeholder, .notice { padding: 20px; border: 1px dashed var(--line); border-radius: 6px; color: var(--muted); margin: 0; }
+.notice.error { border-color: var(--danger); color: var(--danger); }
+
+.damage { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 16px; margin-bottom: 12px; }
+.damage.top { border: 2px solid var(--ink); }
+.damage .head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.damage h3 { margin: 0; font-size: 17px; line-height: 1.3; }
+.badge { font: 11px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--accent); margin: 0 0 4px; }
+.pct { font: 600 22px var(--mono); }
+.bar { height: 6px; background: var(--line); border-radius: 3px; margin: 10px 0; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--accent); }
+.solution { margin: 0 0 8px; font-size: 14px; }
+
+details { font-size: 14px; }
+summary { cursor: pointer; color: var(--muted); }
+summary:hover { color: var(--ink); }
+.rule { margin: 10px 0 0; padding: 10px; background: var(--paper); border-radius: 4px; font: 12.5px/1.6 var(--mono); }
+.rule b { color: var(--accent); }
+.derived { margin: 16px 0 0; font-size: 13px; color: var(--muted); }
+
+.foot { padding-bottom: 32px; font-size: 13px; color: var(--muted); }
+
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; }
+  .result { position: static; }
+}
+
+/* Peringatan keselamatan */
+.disclaimer { margin: 20px 0 0; padding: 12px 16px; border-left: 4px solid var(--danger); background: #f8e4e0; font-size: 14px; }
+
+/* Urgensi & keyakinan */
+.meta { margin: 0 0 10px; font-size: 13px; color: var(--muted); }
+.urgency { display: inline-block; margin-right: 6px; padding: 1px 8px; border-radius: 3px; font: 600 11px var(--mono); text-transform: uppercase; letter-spacing: .04em; color: #fff; }
+.urgency.stop { background: var(--danger); }
+.urgency.soon { background: var(--warn); }
+.urgency.routine { background: var(--accent); }
+.foot b { color: var(--ink); }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <p class="tag">Sistem Pakar · Forward Chaining + Certainty Factor</p>
+      <h1>Diagnosa Motor Matic</h1>
+      <p class="lead">Pilih gejala yang dialami motormu dan seberapa yakin kamu. Sistem akan menebak sumber masalahnya dan menunjukkan alasannya.</p>
+    </div>
+  </header>
+
+  <div class="wrap"><p id="disclaimer" class="disclaimer"></p></div>
+
+  <main class="wrap layout">
+    <form id="form" class="symptoms" novalidate>
+      <div id="symptom-list"></div>
+      <div class="actions">
+        <button type="submit" class="btn primary">Diagnosa</button>
+        <button type="button" id="clear-btn" class="btn">Reset</button>
+      </div>
+    </form>
+
+    <section id="result" class="result" aria-live="polite">
+      <p class="placeholder">Hasil diagnosa muncul di sini.</p>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p id="refs"></p>
+  </footer>
+
+  <script>
+// Antarmuka web: ambil gejala dari server, kirim jawaban, tampilkan hasil + alasan.
+
+const form = document.getElementById("form");
+const listEl = document.getElementById("symptom-list");
+const resultEl = document.getElementById("result");
+
+const pct = (cf) => (cf * 100).toFixed(1) + "%";
+
+// Escape agar teks dari server aman dimasukkan ke HTML
+const esc = (text) => text.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+async function init() {
+  const kb = await (await fetch("/api/knowledge")).json();
+  renderSymptoms(kb.symptoms, kb.levels);
+  document.getElementById("disclaimer").textContent = kb.disclaimer;
+  document.getElementById("refs").innerHTML = "<b>Referensi</b><br>" + kb.references.map(esc).join("<br>");
+}
+
+function renderSymptoms(symptoms, levels) {
+  // Kelompokkan gejala per kategori
+  const groups = {};
+  symptoms.forEach((s) => (groups[s.category] ||= []).push(s));
+
+  listEl.innerHTML = Object.entries(groups).map(([category, items]) => `
+    <section class="group">
+      <h2>${esc(category)}</h2>
+      ${items.map((s) => `
+        <div class="symptom">
+          <p><span class="id">${s.id}</span>${esc(s.text)}</p>
+          <div class="levels">
+            ${levels.map((lv) => `
+              <label>
+                <input type="radio" name="${s.id}" value="${lv.value}" ${lv.value === 0 ? "checked" : ""}>
+                <span>${esc(lv.label)}</span>
+              </label>`).join("")}
+          </div>
+        </div>`).join("")}
+    </section>`).join("");
+}
+
+function readAnswers() {
+  const answers = {};
+  new FormData(form).forEach((value, id) => { answers[id] = Number(value); });
+  return answers;
+}
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const answers = readAnswers();
+
+  if (!Object.values(answers).some((cf) => cf > 0)) {
+    resultEl.innerHTML = `<p class="notice error">Pilih minimal satu gejala dulu.</p>`;
+    return;
+  }
+
+  try {
+    const response = await fetch("/api/diagnose", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(answers),
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error);
+    renderResult(data);
+  } catch (error) {
+    resultEl.innerHTML = `<p class="notice error">${esc(error.message)}</p>`;
+  }
+});
+
+document.getElementById("clear-btn").addEventListener("click", () => {
+  form.reset();
+  resultEl.innerHTML = `<p class="placeholder">Hasil diagnosa muncul di sini.</p>`;
+});
+
+function renderResult(data) {
+  if (data.damages.length === 0) {
+    resultEl.innerHTML = `<p class="notice">Tidak ada aturan yang cocok dengan kombinasi gejala ini. Coba tambahkan gejala lain.</p>`;
+    return;
+  }
+
+  const cards = data.damages.map((d, i) => `
+    <article class="damage ${i === 0 ? "top" : ""}">
+      ${i === 0 ? `<p class="badge">Dugaan utama</p>` : ""}
+      <div class="head"><h3>${esc(d.name)}</h3><span class="pct">${pct(d.cf)}</span></div>
+      <div class="bar"><i style="width:${d.cf * 100}%"></i></div>
+      <p class="meta"><span class="urgency ${d.urgency}">${esc(d.urgency_text)}</span> ${esc(d.confidence_label)}</p>
+      <p class="solution">${esc(d.solution)}</p>
+      <details>
+        <summary>Kenapa? (${d.rules.length} aturan aktif)</summary>
+        ${d.rules.map(ruleHtml).join("")}
+      </details>
+    </article>`).join("");
+
+  resultEl.innerHTML = cards + `<p class="derived">Inferensi selesai dalam ${data.rounds} putaran.</p>`;
+  resultEl.scrollIntoView({ behavior: "smooth", block: "nearest" }); // penting di layar HP
+}
+
+function ruleHtml(rule) {
+  // abbr: arahkan kursor ke kode (mis. I02) untuk melihat artinya
+  const conditions = rule.conditions
+    .map((c) => `<abbr title="${esc(c.text)}">${c.id}</abbr> (${c.cf.toFixed(2)})`).join(" DAN ");
+  return `<p class="rule"><b>${rule.rule_id}</b>: JIKA ${conditions}<br>
+    min = ${rule.min_cf.toFixed(2)} × CF pakar ${rule.expert_cf.toFixed(2)} = <b>${rule.result_cf.toFixed(3)}</b></p>`;
+}
+
+init();
+  </script>
+</body>
+</html>

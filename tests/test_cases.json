@@ -1,0 +1,14 @@
+[
+  { "id": "T01", "description": "Starter lemah dan lampu redup (aki)", "input": { "G01": 1.0, "G02": 0.8 }, "expected_top": "K01", "expected_cf": 0.7672 },
+  { "id": "T02", "description": "Sulit dinyalakan dan tersendat", "input": { "G03": 1.0, "G04": 0.8 }, "expected_top": "K02", "expected_cf": 0.48 },
+  { "id": "T03", "description": "Akselerasi berat dan bunyi dari CVT", "input": { "G05": 1.0, "G06": 0.8 }, "expected_top": "K05", "expected_cf": 0.808 },
+  { "id": "T04", "description": "Akselerasi berat dan bergetar saat jalan", "input": { "G05": 1.0, "G07": 0.6 }, "expected_top": "K06", "expected_cf": 0.5244 },
+  { "id": "T05", "description": "Mesin panas dan tenaga turun", "input": { "G08": 0.8, "G09": 1.0 }, "expected_top": "K07", "expected_cf": 0.784 },
+  { "id": "T06", "description": "Rem kurang pakem dan berbunyi (fakta turunan I03)", "input": { "G10": 1.0, "G11": 0.8 }, "expected_top": "K08", "expected_cf": 0.91552 },
+  { "id": "T07", "description": "Sulit dinyalakan dan mati mendadak", "input": { "G03": 1.0, "G12": 0.8 }, "expected_top": "K02", "expected_cf": 0.4 },
+  { "id": "T08", "description": "Tersendat dan tenaga turun (fakta turunan I02)", "input": { "G04": 1.0, "G09": 1.0 }, "expected_top": "K03", "expected_cf": 0.48 },
+  { "id": "T09", "description": "Susah hidup pagi hari dan starter lemah", "input": { "G13": 0.8, "G01": 0.6 }, "expected_top": "K01", "expected_cf": 0.5592 },
+  { "id": "T10", "description": "Satu gejala saja (G01): dugaan lemah", "input": { "G01": 1.0 }, "expected_top": "K01", "expected_cf": 0.4 },
+  { "id": "T11", "description": "Gejala yang tidak punya aturan sendiri (G12)", "input": { "G12": 1.0 }, "expected_top": null, "expected_cf": null },
+  { "id": "T12", "description": "Tidak ada gejala dipilih", "input": {}, "expected_top": null, "expected_cf": null }
+]

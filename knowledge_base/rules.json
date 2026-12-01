@@ -1,0 +1,105 @@
+{
+  "disclaimer": "Aplikasi ini hanya untuk edukasi dan skrining awal, bukan pengganti mekanik. Jangan membongkar atau memperbaiki rem, kelistrikan, atau mesin sendiri. Jika motor bermasalah, minta bantuan teknisi atau bengkel tepercaya.",
+
+  "certainty_levels": [
+    { "label": "Tidak", "value": 0.0 },
+    { "label": "Ragu", "value": 0.4 },
+    { "label": "Cukup", "value": 0.6 },
+    { "label": "Yakin", "value": 0.8 },
+    { "label": "Pasti", "value": 1.0 }
+  ],
+
+  "symptoms": [
+    { "id": "G01", "category": "Kelistrikan", "text": "Starter elektrik terasa lemah atau lambat" },
+    { "id": "G02", "category": "Kelistrikan", "text": "Lampu atau klakson melemah" },
+
+    { "id": "G03", "category": "Menyalakan mesin", "text": "Mesin sulit dinyalakan" },
+    { "id": "G13", "category": "Menyalakan mesin", "text": "Mesin susah hidup terutama di pagi hari" },
+    { "id": "G12", "category": "Menyalakan mesin", "text": "Mesin mati mendadak atau berulang" },
+
+    { "id": "G04", "category": "Performa mesin", "text": "Mesin tersendat saat digas" },
+    { "id": "G09", "category": "Performa mesin", "text": "Tenaga mesin menurun saat digunakan" },
+    { "id": "G14", "category": "Performa mesin", "text": "Bahan bakar terasa lebih boros dari biasanya" },
+
+    { "id": "G05", "category": "CVT dan transmisi", "text": "Akselerasi terasa berat atau lambat" },
+    { "id": "G06", "category": "CVT dan transmisi", "text": "Ada bunyi berdecit atau kasar dari area CVT" },
+    { "id": "G07", "category": "CVT dan transmisi", "text": "Motor bergetar tidak biasa saat mulai berjalan" },
+
+    { "id": "G08", "category": "Suhu dan oli", "text": "Indikator suhu menyala atau mesin terasa terlalu panas" },
+    { "id": "G15", "category": "Suhu dan oli", "text": "Suara mesin kasar atau oli cepat berkurang" },
+
+    { "id": "G10", "category": "Rem", "text": "Rem terasa kurang pakem" },
+    { "id": "G11", "category": "Rem", "text": "Terdengar bunyi tidak biasa saat pengereman" }
+  ],
+
+  "intermediate_facts": [
+    { "id": "I01", "text": "Suplai listrik lemah" },
+    { "id": "I02", "text": "Pembakaran mesin tidak sempurna" },
+    { "id": "I03", "text": "Sistem rem tidak normal" }
+  ],
+
+  "damages": [
+    { "id": "K01", "name": "Aki / sistem kelistrikan", "urgency": "soon",
+      "solution": "Minta teknisi memeriksa kondisi aki, terminal, sekring, dan sambungan kelistrikan." },
+    { "id": "K02", "name": "Sistem pengapian (busi / koil)", "urgency": "soon",
+      "solution": "Minta bengkel memeriksa kondisi busi dan sistem pengapian, lalu menggantinya bila sudah aus." },
+    { "id": "K03", "name": "Sistem bahan bakar", "urgency": "soon",
+      "solution": "Minta bengkel memeriksa suplai bahan bakar, filter bensin, dan sistem injeksi atau karburator sesuai tipe motor." },
+    { "id": "K04", "name": "Filter udara / pembakaran", "urgency": "routine",
+      "solution": "Minta bengkel memeriksa dan membersihkan atau mengganti filter udara, serta mengecek pembakaran." },
+    { "id": "K05", "name": "CVT (V-belt, roller, pulley)", "urgency": "soon",
+      "solution": "Minta teknisi memeriksa V-belt, roller, pulley, dan komponen CVT lainnya." },
+    { "id": "K06", "name": "Kopling otomatis", "urgency": "soon",
+      "solution": "Minta teknisi memeriksa kampas kopling dan komponen transmisi otomatis." },
+    { "id": "K07", "name": "Pendinginan / oli mesin", "urgency": "stop",
+      "solution": "Hentikan penggunaan motor. Minta bengkel memeriksa level oli, sistem pendinginan, dan kondisi mesin." },
+    { "id": "K08", "name": "Sistem pengereman", "urgency": "stop",
+      "solution": "Jangan gunakan motor sebelum sistem rem diperiksa oleh teknisi." }
+  ],
+
+  "rules": [
+    { "id": "R01", "if": ["G01", "G02"], "then": "I01", "cf": 0.9 },
+    { "id": "R02", "if": ["G04", "G09"], "then": "I02", "cf": 0.8 },
+    { "id": "R03", "if": ["G10", "G11"], "then": "I03", "cf": 0.9 },
+
+    { "id": "R04", "if": ["I01"], "then": "K01", "cf": 0.85 },
+    { "id": "R05", "if": ["G01"], "then": "K01", "cf": 0.4 },
+    { "id": "R06", "if": ["G13", "G01"], "then": "K01", "cf": 0.7 },
+    { "id": "R07", "if": ["G03", "G12"], "then": "K01", "cf": 0.3 },
+
+    { "id": "R08", "if": ["G03", "G04"], "then": "K02", "cf": 0.6 },
+    { "id": "R09", "if": ["G03", "G12"], "then": "K02", "cf": 0.5 },
+    { "id": "R10", "if": ["G13"], "then": "K02", "cf": 0.4 },
+    { "id": "R11", "if": ["I02"], "then": "K02", "cf": 0.4 },
+
+    { "id": "R12", "if": ["G03", "G04"], "then": "K03", "cf": 0.5 },
+    { "id": "R13", "if": ["G03", "G12"], "then": "K03", "cf": 0.4 },
+    { "id": "R14", "if": ["I02"], "then": "K03", "cf": 0.6 },
+
+    { "id": "R15", "if": ["I02"], "then": "K04", "cf": 0.5 },
+    { "id": "R16", "if": ["G14"], "then": "K04", "cf": 0.4 },
+    { "id": "R17", "if": ["G14", "G09"], "then": "K04", "cf": 0.7 },
+
+    { "id": "R18", "if": ["G05", "G06"], "then": "K05", "cf": 0.85 },
+    { "id": "R19", "if": ["G06"], "then": "K05", "cf": 0.5 },
+    { "id": "R20", "if": ["G05", "G07"], "then": "K05", "cf": 0.5 },
+
+    { "id": "R21", "if": ["G05", "G07"], "then": "K06", "cf": 0.7 },
+    { "id": "R22", "if": ["G07"], "then": "K06", "cf": 0.3 },
+
+    { "id": "R23", "if": ["G08", "G09"], "then": "K07", "cf": 0.8 },
+    { "id": "R24", "if": ["G08"], "then": "K07", "cf": 0.5 },
+    { "id": "R25", "if": ["G08", "G15"], "then": "K07", "cf": 0.9 },
+    { "id": "R26", "if": ["G15"], "then": "K07", "cf": 0.4 },
+
+    { "id": "R27", "if": ["I03"], "then": "K08", "cf": 0.9 },
+    { "id": "R28", "if": ["G10"], "then": "K08", "cf": 0.6 },
+    { "id": "R29", "if": ["G11"], "then": "K08", "cf": 0.5 }
+  ],
+
+  "references": [
+    "Yamaha Motor Indonesia. Perawatan CVT Motor Matic Agar Awet: Tips dan Trik (2025). https://www.yamaha-motor.co.id/archives/news/blog/2025/09/perawatan-cvt-motor-matic-agar-awet-tips-dan-trik/",
+    "Yamaha Motor Indonesia. Tips Merawat Motor Matic Yamaha Agar Tetap Tangguh (2024). https://www.yamaha-motor.co.id/archives/news/product/2024/09/tips-merawat-motor-matic-yamaha-agar-tetap-tangguh/",
+    "Yamaha Motor Indonesia. Mesin Motor Susah Hidup di Pagi Hari (2025). https://www.yamaha-motor.co.id/archives/news/blog/2025/08/mesin-motor-susah-hidup-di-pagi-hari/"
+  ]
+}
